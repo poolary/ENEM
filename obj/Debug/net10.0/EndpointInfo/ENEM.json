@@ -1,0 +1,234 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "ENEM",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/Api/Set a New University": {
+      "post": {
+        "tags": [
+          "Api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Universities"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Universities"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Universities"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Api": {
+      "post": {
+        "tags": [
+          "Api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DtoUniversityCampus"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DtoUniversityCampus"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/DtoUniversityCampus"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Api"
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "tags": [
+          "ENEM"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Campus": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nameCampus": {
+            "type": "string",
+            "nullable": true
+          },
+          "location": {
+            "type": "string",
+            "nullable": true
+          },
+          "universityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "university": {
+            "$ref": "#/components/schemas/Universities"
+          },
+          "courses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Course"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Course": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nameCourse": {
+            "type": "string",
+            "nullable": true
+          },
+          "idCampus": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "campus": {
+            "$ref": "#/components/schemas/Campus"
+          },
+          "weightLanguage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "weightMathematic": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "weightHumanities": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "weightNaturalSciences": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "weightWriting": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cutoffScore": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "yearReference": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DtoUniversityCampus": {
+        "type": "object",
+        "properties": {
+          "campusName": {
+            "type": "string",
+            "nullable": true
+          },
+          "universityName": {
+            "type": "string",
+            "nullable": true
+          },
+          "location": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Universities": {
+        "type": "object",
+        "properties": {
+          "universityName": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "campuses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Campus"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Api"
+    },
+    {
+      "name": "ENEM"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 [
   {
     "ContainingType": "Program\u002B\u003C\u003Ec",
-    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_1",
+    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_2",
     "RelativePath": "",
     "HttpMethod": "GET",
     "IsController": false,
@@ -16,51 +16,138 @@
     ]
   },
   {
-    "ContainingType": "ENEM.Controllers.ApiController",
-    "Method": "SetCampus",
-    "RelativePath": "api/Api",
+    "ContainingType": "ENEM.Controllers.CampusController",
+    "Method": "RegisterCampus",
+    "RelativePath": "v1/campus",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
         "Name": "dto",
-        "Type": "ENEM.EnemPoints.DtoUniversityCampus",
+        "Type": "ENEM.EnemPoints.DtoInstitutionCampus",
         "IsRequired": true
       }
     ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "ENEM.Controllers.ApiController",
-    "Method": "GetUniversityByName",
-    "RelativePath": "api/Api",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "name",
-        "Type": "System.String",
-        "IsRequired": false
-      }
+    "ReturnTypes": [],
+    "Tags": [
+      "Campus"
     ],
-    "ReturnTypes": []
+    "Description": "New Campus",
+    "Summary": "Cadastrar novo campus"
   },
   {
-    "ContainingType": "ENEM.Controllers.ApiController",
-    "Method": "SetIUniversities",
-    "RelativePath": "api/Api/Set a New University",
+    "ContainingType": "ENEM.Controllers.CourseController",
+    "Method": "RegisterCourse",
+    "RelativePath": "v1/course",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "universities",
-        "Type": "ENEM.EnemPoints.Universities",
+        "Name": "dto",
+        "Type": "DtoInstitutionsCourse",
         "IsRequired": true
       }
     ],
-    "ReturnTypes": []
+    "ReturnTypes": [],
+    "Tags": [
+      "Cursos"
+    ],
+    "Description": "Modalidade do curso: 0 = Presencial, 1 = EAD, 2 = H\u00EDbrido. Tipo de forma\u00E7\u00E3o: 0 = Bacharelado, 1 = Licenciatura, 2 = Tecn\u00F3logo. Turno do curso: 0 = Matutino, 1 = Vespertino, 2 = Noturno, 3 = Integral.",
+    "Summary": "Cadastrar novo curso"
+  },
+  {
+    "ContainingType": "ENEM.Controllers.InstitutionController",
+    "Method": "RegisterUniversity",
+    "RelativePath": "v1/institutions",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ENEM.EnemPoints.DtoInstitution",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [],
+    "Tags": [
+      "Institutions"
+    ],
+    "Description": "Tipo: 0 - Federal, 1 - Municipal, 2 - Estadual, 3 - Privada",
+    "Summary": "Cadastrar novas institui\u00E7\u00F5es"
+  },
+  {
+    "ContainingType": "ENEM.Controllers.InstitutionController",
+    "Method": "GetInstitutionByAcronim",
+    "RelativePath": "v1/institutions/acronym/{acronym}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "Acronym",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [],
+    "Tags": [
+      "Institutions"
+    ]
+  },
+  {
+    "ContainingType": "ENEM.Controllers.InstitutionController",
+    "Method": "GetAllInstitucions",
+    "RelativePath": "v1/institutions/get-All",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [],
+    "Tags": [
+      "Institutions"
+    ]
+  },
+  {
+    "ContainingType": "ENEM.Controllers.InstitutionController",
+    "Method": "GetInstitutionByName",
+    "RelativePath": "v1/institutions/name/{name}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "Name",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [],
+    "Tags": [
+      "Institutions"
+    ]
+  },
+  {
+    "ContainingType": "ENEM.Controllers.StatesController",
+    "Method": "RegisterState",
+    "RelativePath": "v1/states",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ENEM.EnemPoints.DtoState",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [],
+    "Tags": [
+      "Estados"
+    ],
+    "Description": "Regi\u00E3o: 0 - Norte, 1 - Nordeste, 2 - Centro-Oeste, 3 - Sudeste, 4 - Sul",
+    "Summary": "Cadastrar novo estado"
   }
 ]

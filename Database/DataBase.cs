@@ -10,10 +10,19 @@ namespace ENEM.Database
     {
         public EnemDbContext(DbContextOptions<EnemDbContext> options) : base(options) { }
 
-        public DbSet <Universities> Universities { get; set; }
+        public DbSet <Institution> Institutions { get; set; }
 
         public DbSet<Campus> Campus { get; set; }
 
         public DbSet<Course> Courses { get; set; }           
+        public DbSet<States> States { get; set; }
+
+            protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Institution>().Property(x => x.InstitutionType).HasConversion<string>();
+            modelBuilder.Entity<States>().Property(x => x.Region).HasConversion<string>();
+
+            base.OnModelCreating(modelBuilder);
+        }
     }
 }

@@ -5,26 +5,28 @@
     "version": "1.0"
   },
   "paths": {
-    "/api/Api/Set a New University": {
+    "/v1/campus": {
       "post": {
         "tags": [
-          "Api"
+          "Campus"
         ],
+        "summary": "Cadastrar novo campus",
+        "description": "New Campus",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Universities"
+                "$ref": "#/components/schemas/DtoInstitutionCampus"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Universities"
+                "$ref": "#/components/schemas/DtoInstitutionCampus"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Universities"
+                "$ref": "#/components/schemas/DtoInstitutionCampus"
               }
             }
           }
@@ -36,49 +38,32 @@
         }
       }
     },
-    "/api/Api": {
+    "/v1/course": {
       "post": {
         "tags": [
-          "Api"
+          "Cursos"
         ],
+        "summary": "Cadastrar novo curso",
+        "description": "Modalidade do curso: 0 = Presencial, 1 = EAD, 2 = Híbrido. Tipo de formação: 0 = Bacharelado, 1 = Licenciatura, 2 = Tecnólogo. Turno do curso: 0 = Matutino, 1 = Vespertino, 2 = Noturno, 3 = Integral.",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DtoUniversityCampus"
+                "$ref": "#/components/schemas/DtoInstitutionsCourse"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/DtoUniversityCampus"
+                "$ref": "#/components/schemas/DtoInstitutionsCourse"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/DtoUniversityCampus"
+                "$ref": "#/components/schemas/DtoInstitutionsCourse"
               }
             }
           }
         },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      },
-      "get": {
-        "tags": [
-          "Api"
-        ],
-        "parameters": [
-          {
-            "name": "name",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK"
@@ -97,59 +82,206 @@
           }
         }
       }
+    },
+    "/v1/states": {
+      "post": {
+        "tags": [
+          "Estados"
+        ],
+        "summary": "Cadastrar novo estado",
+        "description": "Região: 0 - Norte, 1 - Nordeste, 2 - Centro-Oeste, 3 - Sudeste, 4 - Sul",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DtoState"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DtoState"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/DtoState"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/institutions": {
+      "post": {
+        "tags": [
+          "Institutions"
+        ],
+        "summary": "Cadastrar novas instituições",
+        "description": "Tipo: 0 - Federal, 1 - Municipal, 2 - Estadual, 3 - Privada",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DtoInstitution"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DtoInstitution"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/DtoInstitution"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/institutions/name/{name}": {
+      "get": {
+        "tags": [
+          "Institutions"
+        ],
+        "parameters": [
+          {
+            "name": "Name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/institutions/acronym/{acronym}": {
+      "get": {
+        "tags": [
+          "Institutions"
+        ],
+        "parameters": [
+          {
+            "name": "Acronym",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/institutions/get-All": {
+      "get": {
+        "tags": [
+          "Institutions"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
-      "Campus": {
+      "CourseModality": {
+        "enum": [
+          "Presencial",
+          "EAD",
+          "Hibrido"
+        ],
+        "type": "string"
+      },
+      "DtoInstitution": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int32"
+          "institutionName": {
+            "type": "string",
+            "nullable": true
           },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "acronym": {
+            "type": "string",
+            "nullable": true
+          },
+          "webSite": {
+            "type": "string",
+            "nullable": true
+          },
+          "institutionType": {
+            "$ref": "#/components/schemas/InstitutionType"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DtoInstitutionCampus": {
+        "type": "object",
+        "properties": {
           "nameCampus": {
             "type": "string",
             "nullable": true
           },
-          "location": {
+          "state": {
             "type": "string",
             "nullable": true
           },
-          "universityId": {
-            "type": "integer",
-            "format": "int32"
+          "city": {
+            "type": "string",
+            "nullable": true
           },
-          "university": {
-            "$ref": "#/components/schemas/Universities"
-          },
-          "courses": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Course"
-            },
+          "campusMapLink": {
+            "type": "string",
             "nullable": true
           }
         },
         "additionalProperties": false
       },
-      "Course": {
+      "DtoInstitutionsCourse": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int32"
-          },
           "nameCourse": {
             "type": "string",
             "nullable": true
           },
-          "idCampus": {
+          "modality": {
+            "$ref": "#/components/schemas/CourseModality"
+          },
+          "shift": {
+            "$ref": "#/components/schemas/Shift"
+          },
+          "durationSemesters": {
             "type": "integer",
             "format": "int32"
           },
-          "campus": {
-            "$ref": "#/components/schemas/Campus"
+          "formationType": {
+            "$ref": "#/components/schemas/Formation"
           },
           "weightLanguage": {
             "type": "integer",
@@ -172,63 +304,86 @@
             "format": "int32"
           },
           "cutoffScore": {
-            "type": "integer",
-            "format": "int32"
+            "type": "number",
+            "format": "double"
           },
           "yearReference": {
-            "type": "string",
-            "format": "date-time"
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
       },
-      "DtoUniversityCampus": {
+      "DtoState": {
         "type": "object",
         "properties": {
-          "campusName": {
+          "stateName": {
             "type": "string",
             "nullable": true
           },
-          "universityName": {
+          "acronym": {
             "type": "string",
             "nullable": true
           },
-          "location": {
-            "type": "string",
-            "nullable": true
+          "region": {
+            "$ref": "#/components/schemas/Regions"
           }
         },
         "additionalProperties": false
       },
-      "Universities": {
-        "type": "object",
-        "properties": {
-          "universityName": {
-            "type": "string",
-            "nullable": true
-          },
-          "description": {
-            "type": "string",
-            "nullable": true
-          },
-          "campuses": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Campus"
-            },
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
+      "Formation": {
+        "enum": [
+          "Bacharelado",
+          "Licenciatura",
+          "Tecnologo"
+        ],
+        "type": "string"
+      },
+      "InstitutionType": {
+        "enum": [
+          "Federal",
+          "Municipal",
+          "Estadual",
+          "Privada"
+        ],
+        "type": "string"
+      },
+      "Regions": {
+        "enum": [
+          "Norte",
+          "Nordeste",
+          "CentroOeste",
+          "Sudeste",
+          "Sul"
+        ],
+        "type": "string"
+      },
+      "Shift": {
+        "enum": [
+          "Matutino",
+          "Vespertino",
+          "Noturno",
+          "Integral"
+        ],
+        "type": "string"
       }
     }
   },
   "tags": [
     {
-      "name": "Api"
+      "name": "Campus"
+    },
+    {
+      "name": "Cursos"
     },
     {
       "name": "ENEM"
+    },
+    {
+      "name": "Estados"
+    },
+    {
+      "name": "Institutions"
     }
   ]
 }

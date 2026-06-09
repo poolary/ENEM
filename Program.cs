@@ -1,9 +1,10 @@
 ﻿using ENEM.Database;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
 
 var build = WebApplication.CreateBuilder(args);
 
-    build.Services.AddControllers();
+    build.Services.AddControllers().AddJsonOptions(options => { options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()); });
     build.Services.AddEndpointsApiExplorer();
     build.Services.AddSwaggerGen();
 

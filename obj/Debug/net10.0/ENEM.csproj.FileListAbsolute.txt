@@ -1,10 +1,4 @@
-D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.csproj.AssemblyReference.cache
-D:\system\ENEM\ENEM\obj\Debug\net10.0\rpswa.dswa.cache.json
-D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.GeneratedMSBuildEditorConfig.editorconfig
-D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.AssemblyInfoInputs.cache
-D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.AssemblyInfo.cs
-D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.csproj.CoreCompileInputs.cache
-D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.MvcApplicationPartsAssemblyInfo.cache
+D:\system\ENEM\ENEM\bin\Debug\net10.0\appsettings.json
 D:\system\ENEM\ENEM\bin\Debug\net10.0\launchSettings.json
 D:\system\ENEM\ENEM\bin\Debug\net10.0\ENEM.staticwebassets.endpoints.json
 D:\system\ENEM\ENEM\bin\Debug\net10.0\ENEM.exe
@@ -104,7 +98,15 @@ D:\system\ENEM\ENEM\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBui
 D:\system\ENEM\ENEM\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 D:\system\ENEM\ENEM\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 D:\system\ENEM\ENEM\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.csproj.AssemblyReference.cache
+D:\system\ENEM\ENEM\obj\Debug\net10.0\rpswa.dswa.cache.json
+D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.GeneratedMSBuildEditorConfig.editorconfig
+D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.AssemblyInfoInputs.cache
+D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.AssemblyInfo.cs
+D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.csproj.CoreCompileInputs.cache
 D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.MvcApplicationPartsAssemblyInfo.cs
+D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.MvcApplicationPartsAssemblyInfo.cache
+D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.sourcelink.json
 D:\system\ENEM\ENEM\obj\Debug\net10.0\rjimswa.dswa.cache.json
 D:\system\ENEM\ENEM\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
 D:\system\ENEM\ENEM\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
@@ -120,5 +122,4 @@ D:\system\ENEM\ENEM\obj\Debug\net10.0\refint\ENEM.dll
 D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.pdb
 D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.genruntimeconfig.cache
 D:\system\ENEM\ENEM\obj\Debug\net10.0\ref\ENEM.dll
-D:\system\ENEM\ENEM\bin\Debug\net10.0\appsettings.json
 D:\system\ENEM\ENEM\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

@@ -26,17 +26,17 @@ public class Course
 {
     public Course() { }
 
-    public int Id { get; set; }
+    public int Id { get; init; }
     public string NameCourse { get; set; }
 
     public CourseModality Modality { get; set; }
 
-    public int CampusId { get; set; }
-    public Campus Campus { get; set; }
+    public int CampusId { get; init; }
+    public Campus Campus { get; init; }
 
     //public decimal? TuitionFee { get; set; }
 
-    public int InstitutionId { get; set; }
+    public int InstitutionId { get; init; }
 
     public Shift Shift { get; set; }
 
@@ -44,13 +44,13 @@ public class Course
 
     public Formation FormationType { get; set; }
 
-    public decimal WeightLanguage { get; set; }
-    public decimal WeightMathematic { get; set; }
-    public decimal WeightHumanities { get; set; }
-    public decimal WeightNaturalSciences { get; set; }
-    public decimal WeightWriting { get; set; }
+    public int WeightLanguage { get; init; }
+    public int WeightMathematic { get; init; }
+    public int WeightHumanities { get; init; }
+    public int WeightNaturalSciences { get; init; }
+    public int WeightWriting { get; init; }
 
-    public decimal CutoffScore { get; set; }
+    public double CutoffScore { get; set; }
     public int YearReference { get; set; }
 }
 
@@ -64,14 +64,16 @@ public class DtoInstitutionsCourse
 
     public int durationSemesters { get; set; }
 
+    public string campusName { get; set; }
+
     public Formation formationType { get; set; }
 
-    public int weightLanguage { get; set; }
-    public int weightMathematic { get; set; }
-    public int weightHumanities { get; set; }
-    public int weightNaturalSciences { get; set; }
-    public int weightWriting { get; set; }
+    public int weightLanguage { get; init; }
+    public int weightMathematic { get; init; }
+    public int weightHumanities { get; init; }
+    public int weightNaturalSciences { get; init; }
+    public int weightWriting { get; init; }
 
-    public decimal cutoffScore { get; set; }
+    public double cutoffScore { get; set; }
     public int yearReference { get; set; }
 }

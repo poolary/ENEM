@@ -7,12 +7,12 @@ namespace ENEM.EnemPoints
     {
         public Campus() { }
 
-        public int Id { get; set; }
+        public int Id { get; init; }
         public string NameCampus { get; set; }
-        public States State { get; set; }
-        public string City { get; set; }
+        public States State { get; init; }
+        public string City { get; init; }
 
-        public int InstitutionId { get; set; }
+        public int InstitutionId { get; init; }
 
         public string CampusMapLink { get; set; }
 
@@ -23,13 +23,14 @@ namespace ENEM.EnemPoints
     public class DtoInstitutionCampus
     {
         public string nameCampus { get; set; }
+        public string instituteName { get; init; }
 
-        public string state { get; set; }
-        public string city { get; set; }
+        public string state { get; init; }
+        public string city { get; init; }
 
         public string campusMapLink { get; set; }
 
         [JsonIgnore]
-        public int institutionId { get; set; }
+        public int institutionId { get; init; }
     }
 }

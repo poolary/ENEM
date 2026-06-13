@@ -11,7 +11,7 @@
           "Campus"
         ],
         "summary": "Cadastrar novo campus",
-        "description": "New Campus",
+        "description": "O nome do instituto e do estado pode ser escrito por completo ou pelas suas siglas",
         "requestBody": {
           "content": {
             "application/json": {
@@ -154,9 +154,10 @@
         "tags": [
           "Institutions"
         ],
+        "summary": "Busque a faculdade pelo nome",
         "parameters": [
           {
-            "name": "Name",
+            "name": "name",
             "in": "path",
             "required": true,
             "schema": {
@@ -176,6 +177,7 @@
         "tags": [
           "Institutions"
         ],
+        "summary": "Busque a faculdade pelas siglas",
         "parameters": [
           {
             "name": "Acronym",
@@ -195,6 +197,19 @@
     },
     "/v1/institutions/get-All": {
       "get": {
+        "tags": [
+          "Institutions"
+        ],
+        "summary": "Busque todas as faculdades registradas",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/institutions/delete": {
+      "delete": {
         "tags": [
           "Institutions"
         ],
@@ -237,6 +252,10 @@
           },
           "institutionType": {
             "$ref": "#/components/schemas/InstitutionType"
+          },
+          "stateName": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -245,6 +264,10 @@
         "type": "object",
         "properties": {
           "nameCampus": {
+            "type": "string",
+            "nullable": true
+          },
+          "instituteName": {
             "type": "string",
             "nullable": true
           },
@@ -279,6 +302,10 @@
           "durationSemesters": {
             "type": "integer",
             "format": "int32"
+          },
+          "campusName": {
+            "type": "string",
+            "nullable": true
           },
           "formationType": {
             "$ref": "#/components/schemas/Formation"

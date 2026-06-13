@@ -32,41 +32,44 @@ namespace ENEM.Migrations
                     b.Property<int>("CampusId")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("CutoffScore")
-                        .HasColumnType("decimal(65,30)");
+                    b.Property<double>("CutoffScore")
+                        .HasColumnType("double");
 
                     b.Property<int>("DurationSemesters")
                         .HasColumnType("int");
 
-                    b.Property<int>("FormationType")
-                        .HasColumnType("int");
+                    b.Property<string>("FormationType")
+                        .IsRequired()
+                        .HasColumnType("longtext");
 
                     b.Property<int>("InstitutionId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Modality")
-                        .HasColumnType("int");
+                    b.Property<string>("Modality")
+                        .IsRequired()
+                        .HasColumnType("longtext");
 
                     b.Property<string>("NameCourse")
                         .HasColumnType("longtext");
 
-                    b.Property<int>("Shift")
+                    b.Property<string>("Shift")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("WeightHumanities")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("WeightHumanities")
-                        .HasColumnType("decimal(65,30)");
+                    b.Property<int>("WeightLanguage")
+                        .HasColumnType("int");
 
-                    b.Property<decimal>("WeightLanguage")
-                        .HasColumnType("decimal(65,30)");
+                    b.Property<int>("WeightMathematic")
+                        .HasColumnType("int");
 
-                    b.Property<decimal>("WeightMathematic")
-                        .HasColumnType("decimal(65,30)");
+                    b.Property<int>("WeightNaturalSciences")
+                        .HasColumnType("int");
 
-                    b.Property<decimal>("WeightNaturalSciences")
-                        .HasColumnType("decimal(65,30)");
-
-                    b.Property<decimal>("WeightWriting")
-                        .HasColumnType("decimal(65,30)");
+                    b.Property<int>("WeightWriting")
+                        .HasColumnType("int");
 
                     b.Property<int>("YearReference")
                         .HasColumnType("int");
@@ -131,7 +134,7 @@ namespace ENEM.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<int?>("StatesId")
+                    b.Property<int>("StatesId")
                         .HasColumnType("int");
 
                     b.Property<string>("WebSite")
@@ -199,7 +202,9 @@ namespace ENEM.Migrations
                 {
                     b.HasOne("ENEM.EnemPoints.States", null)
                         .WithMany("Institutions")
-                        .HasForeignKey("StatesId");
+                        .HasForeignKey("StatesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("ENEM.EnemPoints.Campus", b =>

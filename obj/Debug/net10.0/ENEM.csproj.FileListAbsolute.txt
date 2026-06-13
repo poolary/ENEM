@@ -122,4 +122,3 @@ D:\system\ENEM\ENEM\obj\Debug\net10.0\refint\ENEM.dll
 D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.pdb
 D:\system\ENEM\ENEM\obj\Debug\net10.0\ENEM.genruntimeconfig.cache
 D:\system\ENEM\ENEM\obj\Debug\net10.0\ref\ENEM.dll
-D:\system\ENEM\ENEM\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

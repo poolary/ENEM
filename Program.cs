@@ -10,9 +10,8 @@ var build = WebApplication.CreateBuilder(args);
 
 var connectionString = build.Configuration.GetConnectionString("DefaultConnection");
 
-//var connectionString = "server=localhost;database=Universities;user=root;password=MyChemicalRomanceÇç**!;";
+//Console.WriteLine(connectionString);
 
-Console.WriteLine(connectionString);
 build.Services.AddDbContext<EnemDbContext> ( options => options.UseMySql (connectionString, ServerVersion.AutoDetect (connectionString) ) );
 
 var app = build.Build();

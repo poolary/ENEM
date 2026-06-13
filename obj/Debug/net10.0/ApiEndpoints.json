@@ -33,7 +33,7 @@
     "Tags": [
       "Campus"
     ],
-    "Description": "New Campus",
+    "Description": "O nome do instituto e do estado pode ser escrito por completo ou pelas suas siglas",
     "Summary": "Cadastrar novo campus"
   },
   {
@@ -95,6 +95,20 @@
     "ReturnTypes": [],
     "Tags": [
       "Institutions"
+    ],
+    "Summary": "Busque a faculdade pelas siglas"
+  },
+  {
+    "ContainingType": "ENEM.Controllers.InstitutionController",
+    "Method": "deleteOneInstitute",
+    "RelativePath": "v1/institutions/delete",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [],
+    "Tags": [
+      "Institutions"
     ]
   },
   {
@@ -108,7 +122,8 @@
     "ReturnTypes": [],
     "Tags": [
       "Institutions"
-    ]
+    ],
+    "Summary": "Busque todas as faculdades registradas"
   },
   {
     "ContainingType": "ENEM.Controllers.InstitutionController",
@@ -119,7 +134,7 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "Name",
+        "Name": "name",
         "Type": "System.String",
         "IsRequired": true
       }
@@ -127,7 +142,8 @@
     "ReturnTypes": [],
     "Tags": [
       "Institutions"
-    ]
+    ],
+    "Summary": "Busque a faculdade pelo nome"
   },
   {
     "ContainingType": "ENEM.Controllers.StatesController",
